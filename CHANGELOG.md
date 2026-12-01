@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `make setup`: the entry point the polyforge host runs on every attach. It installs the Claude Code
+  CLI only when `claude` is not on PATH (via `setup_claude_code`)
 - `github-actions` ecosystem entry in `.github/dependabot.yml` with security-updates and
   minor/patch version-updates groups (majors stay ungrouped), per the Actions SHA-pinning
   policy rollout
@@ -42,6 +44,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are no longer tracked and are listed in `.gitignore`, because they may describe private projects.
   Copy the `.example.md` templates to create them.
 - `MEMORY.md` is listed in `.gitignore`
+
+### Removed
+
+- `.devcontainer/`: setup now runs from the polyforge-orchestrator host devcontainer through `make setup`.
+  A Codespace opened on this repo alone uses GitHub's default image and runs no setup; run
+  `make setup` by hand there. The README "Codespace Dev" badge, which opened that devcontainer, is gone
 
 ### Fixed
 

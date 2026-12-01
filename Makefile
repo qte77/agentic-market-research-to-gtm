@@ -4,7 +4,7 @@
 
 .SILENT:
 .ONESHELL:
-.PHONY: help orchestrated all source landscape research pmf gtm contradictions synthesis slides create_struct clean_struct setup_claude_code dashboard_loop archive_current
+.PHONY: help orchestrated all source landscape research pmf gtm contradictions synthesis slides create_struct clean_struct setup setup_claude_code dashboard_loop archive_current
 .DEFAULT_GOAL := help
 
 AGENTS_DIR := .claude/agents
@@ -70,6 +70,9 @@ create_struct:  ## Setup directory structure
 clean_struct:  ## Clean directory structure  
 	echo "Cleaning generated outputs..."
 	rm -rf $(RESULT_DIRS)
+
+setup:  ## Entry point for the polyforge host (runs on every attach): Claude Code CLI if missing
+	command -v claude >/dev/null 2>&1 || $(MAKE) --no-print-directory setup_claude_code
 
 setup_claude_code:  ## Setup Claude Code CLI
 	echo "Setting up Claude Code CLI..."
