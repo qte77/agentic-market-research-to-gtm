@@ -160,14 +160,15 @@ ls results/
 
 - **Claude Code CLI** (`npm install -gs @anthropic-ai/claude-code`)
 - **Make** (build automation)
-- **Node.js and npm** (for Claude Code CLI installation)
+- **Node.js 22 or later and npm** (for Claude Code CLI installation)
 - **POSIX Shell** (`sh`, `dash`, `bash` - for dashboard and hooks)
 - **Standard Unix Tools** (`find`, `wc`, `awk`, `date` - widely available)
 
 **Prerequisites for all methods:**
 
 - Configuration files setup in `config/`
-- Claude Code CLI installed (`make setup_claude_code`)
+- Claude Code CLI installed (`make setup`, which runs `make setup_claude_code` only when `claude`
+  is not on PATH)
 - Output directories exist (`make create_struct`)
 
 ## Automated Features

@@ -29,8 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `make setup`: the entry point the polyforge host runs on every attach. It installs the Claude Code
-  CLI only when `claude` is not on PATH (via `setup_claude_code`)
+- `make setup`: the standard entry point that the polyforge host runs for the repos in its workspace.
+  This repo is not in that list, so run `make setup` by hand after cloning. It installs the Claude
+  Code CLI only when `claude` is not on PATH (via `setup_claude_code`)
 - `github-actions` ecosystem entry in `.github/dependabot.yml` with security-updates and
   minor/patch version-updates groups (majors stay ungrouped), per the Actions SHA-pinning
   policy rollout
@@ -47,12 +48,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- `.devcontainer/`: setup now runs from the polyforge-orchestrator host devcontainer through `make setup`.
+- `.devcontainer/`: the polyforge-orchestrator host devcontainer replaces per-repo devcontainers.
   A Codespace opened on this repo alone uses GitHub's default image and runs no setup; run
-  `make setup` by hand there. The README "Codespace Dev" badge, which opened that devcontainer, is gone
+  `make setup` by hand there or after cloning. The README "Codespace Dev" badge, which opened that devcontainer, is gone
 
 ### Fixed
 
+- `make setup_claude_code` (and so `make setup`) now fails when npm is missing, the install fails, or
+  `claude` is still not on PATH afterwards. It used to exit 0 in all three cases, because the
+  recipe runs as one shell (`.ONESHELL`) whose status was that of its last `echo`.
 - `lint / links` (lychee) check on `main`: added `.lycheeignore` for placeholder example URLs
   (`github.com/your_project_here` in `config/sources.example.md`, `techcrunch.com/2024/article-title`
   and `gartner.com/report-link` in `SUBAGENTS.md`), and removed the dead `rickxie.cn/blog/MCP/` link
