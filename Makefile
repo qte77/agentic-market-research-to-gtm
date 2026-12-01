@@ -4,7 +4,7 @@
 
 .SILENT:
 .ONESHELL:
-.PHONY: help orchestrated all source landscape research pmf gtm contradictions synthesis slides create_struct clean_struct setup_claude_code dashboard_loop archive_current
+.PHONY: help orchestrated all source landscape research pmf gtm contradictions synthesis slides create_struct clean_struct setup setup_claude_code dashboard_loop archive_current
 .DEFAULT_GOAL := help
 
 AGENTS_DIR := .claude/agents
@@ -71,10 +71,15 @@ clean_struct:  ## Clean directory structure
 	echo "Cleaning generated outputs..."
 	rm -rf $(RESULT_DIRS)
 
+setup:  ## Standard setup entry point (polyforge host convention): Claude Code CLI if missing
+	command -v claude >/dev/null 2>&1 || $(MAKE) --no-print-directory setup_claude_code
+
 setup_claude_code:  ## Setup Claude Code CLI
+	set -e
 	echo "Setting up Claude Code CLI..."
 	npm install -gs @anthropic-ai/claude-code
-	echo "Claude Code CLI version: $$(claude --version)"
+	version="$$(claude --version)"
+	echo "Claude Code CLI version: $$version"
 
 dashboard_loop:  ## Start live dashboard on sh
 	watch -n 2 -t sh scripts/live_dashboard.sh
