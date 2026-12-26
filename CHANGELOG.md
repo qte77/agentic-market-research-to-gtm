@@ -56,6 +56,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Makefile`: recipes run with `.SHELLFLAGS := -ec`. Under `.ONESHELL` make checked only a recipe's last
+  command, so `make archive_current` could report success after moving a result folder failed (for
+  example, a second archive on the same day); now the first failing command stops the recipe
+  (qte77/qte77#262)
 - `make setup_claude_code` (and so `make setup`) now fails when npm is missing, the install fails, or
   `claude` is still not on PATH afterwards. It used to exit 0 in all three cases, because the
   recipe runs as one shell (`.ONESHELL`) whose status was that of its last `echo`.
