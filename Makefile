@@ -4,6 +4,7 @@
 
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .PHONY: help orchestrated all source landscape research pmf gtm contradictions synthesis slides create_struct clean_struct setup setup_claude_code dashboard_loop archive_current
 .DEFAULT_GOAL := help
 
