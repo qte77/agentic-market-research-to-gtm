@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are no longer tracked and are listed in `.gitignore`, because they may describe private projects.
   Copy the `.example.md` templates to create them.
 - `MEMORY.md` is listed in `.gitignore`
+- README: new "Part of a suite, usable on its own" section, linking to the suite overview in
+  agentic-signal-to-concept and stating that no concept handoff into this repo is defined yet.
 
 ### Removed
 
