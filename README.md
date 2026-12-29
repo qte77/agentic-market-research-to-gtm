@@ -23,7 +23,8 @@ Analyze AI startup technical capabilities and strategic positioning against targ
 The last tool of a three-tool product suite:
 [agentic-signal-to-concept](https://github.com/qte77/agentic-signal-to-concept) ->
 [agentic-grounded-persona-eval](https://github.com/qte77/agentic-grounded-persona-eval) -> this
-repo. It runs stand-alone on any project listed in `config/sources.md`. It currently expects an
+repo. It runs stand-alone on any project listed in `config/sources.md`, aligned to the targets in
+`config/targets.md` (local files, see [Configuration Setup](#configuration-setup)). It currently expects an
 existing project, so a concept from the earlier tools comes in once it is built; there is no defined
 handoff from them yet. See
 [the suite overview](https://github.com/qte77/agentic-signal-to-concept#where-this-sits-in-the-suite).
