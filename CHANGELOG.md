@@ -38,14 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
-  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
-  compaction fire at about 100K tokens
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` link to it is removed. Claude Code
   loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - License changed from BSD-3-Clause to Apache-2.0 (`LICENSE` and the README badge).
-- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([docs](https://code.claude.com/docs/en/env-vars))
+- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000`
+  ([docs](https://code.claude.com/docs/en/env-vars))
 - `config/sources.md`, `config/targets.md`, `config/comments_research.md` and `config/comments_gtm.md`
   are no longer tracked and are listed in `.gitignore`, because they may describe private projects.
   Copy the `.example.md` templates to create them.
